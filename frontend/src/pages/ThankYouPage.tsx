@@ -46,8 +46,8 @@ export default function ThankYouPage() {
 
   return (
     <Paper sx={{ p: 4, maxWidth: 480, mx: 'auto' }}>
-      <Stack spacing={2} alignItems="center" textAlign="center">
-        <Typography aria-hidden variant="h3" color="success.main" lineHeight={1}>
+      <Stack spacing={2} sx={{ alignItems: 'center', textAlign: 'center' }}>
+        <Typography aria-hidden variant="h3" color="success.main" sx={{ lineHeight: 1 }}>
           &#10003;
         </Typography>
         <Typography
@@ -69,7 +69,7 @@ export default function ThankYouPage() {
           <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
             Registration number
           </Typography>
-          <Typography variant="h5" color="primary" fontWeight="bold">
+          <Typography variant="h5" color="primary" sx={{ fontWeight: 'bold' }}>
             {registrationNo}
           </Typography>
         </Box>
@@ -80,8 +80,7 @@ export default function ThankYouPage() {
           direction="row"
           spacing={1}
           className="no-print"
-          flexWrap="wrap"
-          justifyContent="center"
+          sx={{ flexWrap: 'wrap', justifyContent: 'center' }}
         >
           <Button variant="outlined" onClick={() => void copyNumber()}>
             Copy number

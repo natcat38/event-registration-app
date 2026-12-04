@@ -104,7 +104,7 @@ export default function AdminEventsTable({
         </Table>
       </TableContainer>
 
-      <Box display="flex" justifyContent="center" sx={{ mt: 3 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
         <Pagination
           count={pageCount}
           page={page}
