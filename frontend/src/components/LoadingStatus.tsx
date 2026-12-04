@@ -10,11 +10,7 @@ export default function LoadingStatus({ label }: Props) {
     <Box
       role="status"
       aria-live="polite"
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      py={label ? 6 : 4}
-      gap={2}
+      sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: label ? 6 : 4, gap: 2 }}
     >
       <CircularProgress />
       {label && <Typography>{label}</Typography>}

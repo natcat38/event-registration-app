@@ -38,7 +38,6 @@ function AddEventDialogContent({ onClose, onCreated }: Omit<Props, 'open'>) {
           if (submitting && (reason === 'escapeKeyDown' || reason === 'backdropClick')) return;
           requestClose();
         }}
-        disableEscapeKeyDown={submitting}
         fullScreen={fullScreen}
         fullWidth
         maxWidth="sm"

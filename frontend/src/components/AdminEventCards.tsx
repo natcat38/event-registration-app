@@ -17,7 +17,7 @@ export default function AdminEventCards({ events, onViewTrend }: Props) {
       {events.map((event) => (
         <Card key={event.uuid} component="li" variant="outlined">
           <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1 } }}>
-            <Stack direction="row" justifyContent="space-between" alignItems="flex-start" gap={1}>
+            <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: 1 }}>
               <Typography variant="subtitle1" component="h2" sx={{ overflowWrap: 'anywhere' }}>
                 {event.name}
               </Typography>
@@ -28,9 +28,7 @@ export default function AdminEventCards({ events, onViewTrend }: Props) {
             </Typography>
             <Stack
               direction="row"
-              alignItems="center"
-              justifyContent="space-between"
-              sx={{ mt: 0.5 }}
+              sx={{ alignItems: 'center', justifyContent: 'space-between', mt: 0.5 }}
             >
               <RegisteredCount
                 count={event.registrationCount}

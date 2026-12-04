@@ -48,7 +48,7 @@ export default function AdminPage() {
 
   return (
     <Stack spacing={3}>
-      <Stack direction="row" justifyContent="space-between" alignItems="center">
+      <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <Typography variant="h5" component="h1">
           Admin: Events
         </Typography>
@@ -58,7 +58,7 @@ export default function AdminPage() {
       </Stack>
 
       <Box>
-        <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap">
+        <Stack direction="row" spacing={2} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
           <TextField
             label="Search"
             value={searchInput}
