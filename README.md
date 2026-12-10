@@ -112,7 +112,7 @@ Every error body is `{ message: string, errors?: Record<string, string[]>, code?
 - The per-IP rate limiter on `POST /api/public/register` is off unless `RATE_LIMIT_ENABLED=true` is set in `.env`; when on, it allows 10000 requests per minute per IP and returns 429 past that (ADR 0009).
 - Past event dates are accepted on creation, so a closed event can be created directly (ADR 0006).
 - `trust proxy` is not set because the local setup has no reverse proxy; behind one, set it so the rate limiter keys on the client address (ADR 0009).
-- `npm audit` in `backend/` reports one moderate advisory in a transitive `uuid` dependency of Sequelize; there is no upgrade path without changing ORM and the affected function is never called here.
+- `npm audit` in `backend/` reports moderate advisories from two transitive packages. `uuid`, under Sequelize, is the only one in the production dependencies; there is no upgrade path without changing ORM and the affected function is never called here. `glob` sits under development tools only (Jest and sequelize-cli).
 
 ## Screenshots
 
@@ -125,7 +125,7 @@ The public page: pick an open event, then register with an email address.
 ## Repository layout
 
 ```
-AGENTS.md            conventions, structure, commands
+AGENTS.md             rules for coding agents (CLAUDE.md imports it)
 docker-compose.yml    local MySQL
 .env.example          environment template
 backend/src/
@@ -143,8 +143,6 @@ frontend/src/
 frontend/scripts/     og-image.html, the source of public/og-image.png (the share preview card)
 docs/adr/             one decision record per non-obvious choice
 ```
-
-`AGENTS.md` holds the full conventions for anyone working in this repo.
 
 ## Licence
 

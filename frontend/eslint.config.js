@@ -21,7 +21,19 @@ export default tseslint.config(
       ],
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'error',
+      'max-lines': ['error', 120],
     },
   },
+  { files: ['**/*.test.{ts,tsx}'], rules: { 'max-lines': ['error', 200] } },
+  // Already over the limit when it was added, so each is capped at that size. Shrink them; never raise a cap.
+  ...Object.entries({
+    'src/api/client.ts': 140,
+    'src/components/AddEventForm.tsx': 132,
+    'src/components/useAddEventForm.ts': 138,
+    'src/components/useAddEventForm.test.tsx': 223,
+    'src/pages/PublicPage.tsx': 124,
+    'src/pages/usePublicRegistration.ts': 122,
+  }).map(([file, max]) => ({ files: [file], rules: { 'max-lines': ['error', max] } })),
+  { files: ['src/**/*.{ts,tsx}'], rules: { 'no-console': 'error' } },
   prettier,
 );

@@ -23,7 +23,13 @@ module.exports = tseslint.config(
       ],
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'error',
+      'max-lines': ['error', 120],
     },
   },
+  { files: ['**/*.test.ts'], rules: { 'max-lines': ['error', 200] } },
+  // Already over the limit when it was added, so capped at that size. Shrink it; never raise the cap.
+  { files: ['src/services/onemap.test.ts'], rules: { 'max-lines': ['error', 204] } },
+  // src/ logs through utils/logger (winston).
+  { files: ['src/**/*.ts'], rules: { 'no-console': 'error' } },
   prettier,
 );
