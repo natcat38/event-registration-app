@@ -6,3 +6,5 @@
 - Status codes: 421 schema, 400 stored or external data, 500 unexpected (docs/adr/0002).
 - Store UTC, decide in Singapore time (docs/adr/0003).
 - Never log an email address.
+- Comments are one line and point at an ADR when the reason is not obvious.
+- One logical change per commit.
