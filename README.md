@@ -125,7 +125,7 @@ The public page: pick an open event, then register with an email address.
 ## Repository layout
 
 ```
-AGENTS.md            conventions, structure, commands
+AGENTS.md             rules for coding agents (CLAUDE.md imports it)
 docker-compose.yml    local MySQL
 .env.example          environment template
 backend/src/
@@ -143,8 +143,6 @@ frontend/src/
 frontend/scripts/     og-image.html, the source of public/og-image.png (the share preview card)
 docs/adr/             one decision record per non-obvious choice
 ```
-
-`AGENTS.md` holds the full conventions for anyone working in this repo.
 
 ## Licence
 
