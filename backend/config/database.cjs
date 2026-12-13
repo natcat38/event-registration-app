@@ -11,6 +11,7 @@ const shared = {
   port: Number(process.env.DB_PORT ?? 3306),
   dialect: 'mysql',
   timezone: '+00:00',
+  dialectOptions: { allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true' },
 };
 
 module.exports = { development: shared, test: shared, production: shared };

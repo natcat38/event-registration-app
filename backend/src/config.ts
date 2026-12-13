@@ -24,6 +24,8 @@ export const config = {
     name: process.env.DB_NAME ?? 'event_registration',
     user: process.env.DB_USER ?? 'app_user',
     password: process.env.DB_PASSWORD ?? 'app_password',
+    // mysql2 3.26+ refuses to fetch the server's RSA key over plain TCP. Only for a trusted local/CI database.
+    allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true',
   },
   oneMap: {
     email: process.env.ONEMAP_EMAIL ?? '',
