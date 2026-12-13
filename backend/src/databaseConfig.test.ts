@@ -9,6 +9,7 @@ const OVERRIDES = {
   DB_NAME: 'other_db',
   DB_USER: 'other_user',
   DB_PASSWORD: 'other_password',
+  DB_ALLOW_PUBLIC_KEY_RETRIEVAL: 'true',
 };
 
 function loadBoth() {
@@ -22,6 +23,7 @@ function loadBoth() {
       name: db.database,
       user: db.username,
       password: db.password,
+      allowPublicKeyRetrieval: db.dialectOptions.allowPublicKeyRetrieval,
     };
     app = jest.requireActual('./config').config.db;
   });

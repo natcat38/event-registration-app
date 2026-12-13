@@ -70,6 +70,7 @@ jobs:
       DB_NAME: event_registration
       DB_USER: app_user
       DB_PASSWORD: app_password
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: 'true'
       ONEMAP_EMAIL: ci@example.com
       ONEMAP_PASSWORD: ci_password
     steps:

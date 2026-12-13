@@ -9,6 +9,7 @@ export const sequelize = new Sequelize(config.db.name, config.db.user, config.db
   dialect: 'mysql',
   timezone: '+00:00',
   logging: false,
+  dialectOptions: { allowPublicKeyRetrieval: config.db.allowPublicKeyRetrieval },
 });
 
 // see docs/adr/0004: one retry when InnoDB picks this transaction as the deadlock victim.
