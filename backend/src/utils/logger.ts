@@ -1,7 +1,8 @@
 import winston from 'winston';
 import { config } from '../config';
 
-const EMAIL = /[^\s"'<>()/\\=,;:]{1,64}(?:@|%40)[^\s"'<>()/\\=,;:]+/gi;
+// The part before the @ may hold an apostrophe (o'neil@example.com); the domain may not.
+const EMAIL = /[^\s"<>()/\\=,;:]{1,64}(?:@|%40)[^\s"'<>()/\\=,;:]+/gi;
 
 // Sees every string before it is serialised: the message, metadata at any depth and error stacks. Masking the
 // finished JSON instead would cut escapes such as \n in half.

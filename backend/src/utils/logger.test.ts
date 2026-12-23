@@ -19,10 +19,11 @@ describe('logger', () => {
       { body: { notes: ['to:\n\tann@example.com'] } },
     ],
     ['an error stack', 'failed', { stack: 'Error: no user\nann@example.com\n    at x (y.ts:1:2)' }],
+    ['a name with an apostrophe', "Duplicate entry 'e1-ann.o'neil@example.com' for key 'x'", {}],
   ])('masks an email address carried by %s', (_carrier, message, meta) => {
     const line = written(message, meta);
     expect(line).toContain('[email]');
-    expect(line).not.toMatch(/ann|example\.com/i);
+    expect(line).not.toMatch(/ann|neil|example\.com/i);
     expect(JSON.parse(line)).toHaveProperty('message');
   });
 
