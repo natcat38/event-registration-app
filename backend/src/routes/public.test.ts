@@ -107,6 +107,7 @@ describe('POST /api/public/register', () => {
 describe('POST /api/public/register with the rate limit on', () => {
   it('is mounted with the standard { message } 429 body when config.rateLimitEnabled is true', async () => {
     let app: import('express').Express;
+    let limiterOptions: object | undefined;
 
     jest.isolateModules(() => {
       jest.doMock('../services/events');
@@ -125,10 +126,15 @@ describe('POST /api/public/register with the rate limit on', () => {
               req: unknown,
               res: { status: (n: number) => { json: (b: unknown) => void } },
             ) => void;
-          }) =>
-            (req: unknown, res: { status: (n: number) => { json: (b: unknown) => void } }) => {
+          }) => {
+            limiterOptions = opts;
+            return (
+              req: unknown,
+              res: { status: (n: number) => { json: (b: unknown) => void } },
+            ) => {
               opts.handler(req, res);
-            },
+            };
+          },
         ),
       );
 
@@ -142,5 +148,6 @@ describe('POST /api/public/register with the rate limit on', () => {
 
     expect(res.status).toBe(429);
     expect(res.body).toEqual({ message: 'Too many requests, try again shortly.' });
+    expect(limiterOptions).toMatchObject({ limit: 10_000, windowMs: 60_000 });
   });
 });

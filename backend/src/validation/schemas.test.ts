@@ -125,7 +125,8 @@ describe('adminEventsQuerySchema', () => {
   it('bounds page and rejects garbage', () => {
     expect(validate(adminEventsQuerySchema, { page: '3' }).page).toBe(3);
     expect(validate(adminEventsQuerySchema, { page: '' }).page).toBe(1);
-    for (const page of ['0', '-1', '1.5', 'abc', '1e3', '0x10', '99999999999999999999']) {
+    expect(validate(adminEventsQuerySchema, { page: '1000000' }).page).toBe(1_000_000);
+    for (const page of ['0', '-1', '1.5', 'abc', '1e3', '0x10', '1000001']) {
       expect(errorsOf(() => validate(adminEventsQuerySchema, { page }))).toHaveProperty('page');
     }
   });
