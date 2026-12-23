@@ -5,14 +5,17 @@ module.exports = {
       displayName: 'unit',
       preset: 'ts-jest',
       testEnvironment: 'node',
-      testMatch: ['<rootDir>/src/**/*.test.ts'],
+      // roots, not <rootDir> in testMatch: on Windows that glob matches nothing under a dot folder (.claude/worktrees).
+      roots: ['<rootDir>/src'],
+      testMatch: ['**/*.test.ts'],
       testPathIgnorePatterns: ['\\.integration\\.test\\.ts$'],
     },
     {
       displayName: 'integration',
       preset: 'ts-jest',
       testEnvironment: 'node',
-      testMatch: ['<rootDir>/src/**/*.integration.test.ts'],
+      roots: ['<rootDir>/src'],
+      testMatch: ['**/*.integration.test.ts'],
     },
   ],
   // Coverage counts logic modules in the unit suite. app/server/models are wiring proven by the integration suite.
