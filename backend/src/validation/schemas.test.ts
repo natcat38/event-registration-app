@@ -69,6 +69,12 @@ describe('createEventSchema', () => {
       validate(createEventSchema, { ...valid, dateTime: '2020-01-01', deadline: '2019-12-31' }),
     ).not.toThrow();
   });
+  it('caps the name at 255 characters', () => {
+    expect(() => validate(createEventSchema, { ...valid, name: 'n'.repeat(255) })).not.toThrow();
+    expect(
+      errorsOf(() => validate(createEventSchema, { ...valid, name: 'n'.repeat(256) })),
+    ).toHaveProperty('name');
+  });
   it('rejects a malformed uuid shape', () => {
     expect(
       errorsOf(() => validate(createEventSchema, { ...valid, handlerUuid: 'not-a-uuid' })),
@@ -88,6 +94,18 @@ describe('registerSchema', () => {
     expect(
       errorsOf(() => validate(registerSchema, { eventUuid: HANDLER, emailAddress: 'nope' })),
     ).toHaveProperty('emailAddress');
+  });
+});
+
+describe('registerSchema length', () => {
+  it('accepts an email address of 254 characters and rejects 255', () => {
+    const email = (last: number) =>
+      `${'a'.repeat(64)}@${'b'.repeat(63)}.${'c'.repeat(63)}.${'d'.repeat(last)}.com`;
+    const parse = (emailAddress: string) =>
+      validate(registerSchema, { eventUuid: HANDLER, emailAddress });
+    expect(email(57)).toHaveLength(254);
+    expect(() => parse(email(57))).not.toThrow();
+    expect(errorsOf(() => parse(email(58)))).toHaveProperty('emailAddress');
   });
 });
 
