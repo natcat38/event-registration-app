@@ -5,7 +5,7 @@ import { logger } from '../utils/logger';
 const TOKEN_URL = 'https://www.onemap.gov.sg/api/auth/post/getToken';
 // 3 s per call: two calls with one retry each stay under the frontend's 15 s client timeout.
 export const REQUEST_TIMEOUT_MS = 3000;
-const RETRY_DELAY_MS = 300;
+export const RETRY_DELAY_MS = 300;
 
 /** Runs `attempt` again once, after a short pause, on a thrown error or a 5xx/429 response. see docs/adr/0005 */
 export async function withOneRetry<T extends { status: number }>(

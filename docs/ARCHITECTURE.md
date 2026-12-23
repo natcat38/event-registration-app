@@ -24,7 +24,7 @@ uuid columns are `CHAR(36) ascii_bin`. Text columns used in uniqueness or search
 
 ## The open rule
 
-`open = now <= deadline AND registrationCount < capacity`. One definition lives in the backend's `utils/dates.ts`, exporting both a TypeScript check and a Sequelize `where` fragment; the frontend keeps a deliberate copy for the status badge. Each package tests the same boundary cases in its own `dates.test.ts`; no fixture file is shared, so a change to one copy must be mirrored in the other by hand. See ADR 0003.
+`open = now <= deadline AND registrationCount < capacity`. One definition lives in the backend's `utils/dates.ts`, exporting both a TypeScript check and a Sequelize `where` fragment; the frontend keeps a deliberate copy for the status badge. Both packages run the same boundary cases (`backend/src/utils/openRule.cases.json`), so a change to one copy alone fails. See ADR 0003.
 
 **Worked example.** Admin creates "Tech Summit" with `dateTime: "2026-04-25T18:00:00+08:00"`, `deadline: "2026-04-20"`, `capacity: 2`, on 2026-04-15.
 

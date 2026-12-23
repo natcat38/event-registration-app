@@ -17,5 +17,5 @@ Two independent packages, no root `package.json`:
 ## Consequences
 - Easier: a reader opens one folder and sees the whole request path; no hunting across a `tests/` tree that mirrors `src/`.
 - Easier: `sequelize-cli` and jest both use their default lookup paths, so the README has nothing unusual to explain.
-- Harder: no shared types package between backend and frontend, so the two sides can drift on a shape; accepted, since the API contract is small enough to keep in sync by hand.
+- Harder: no shared types package between backend and frontend, so the two sides can drift on a shape; accepted, since the API contract is small. `backend/src/frontendContract.test.ts` fails when a response shape or the page size changes on one side only.
 - Riskier: a controllers-less routes layer means route files hold a small amount of parsing logic; kept thin on purpose, one call to a service per route.
