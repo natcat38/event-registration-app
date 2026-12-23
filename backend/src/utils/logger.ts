@@ -1,19 +1,19 @@
 import winston from 'winston';
 import { config } from '../config';
 
-// winston keeps the finished line, the text a transport writes, under this symbol.
-const LINE = Symbol.for('message');
 const EMAIL = /[^\s"'<>()/\\=,;:]{1,64}(?:@|%40)[^\s"'<>()/\\=,;:]+/gi;
 
-// Runs last, so no email address reaches a log, whatever carried it: metadata, an error message or a URL path.
-const maskEmails = winston.format((info) => {
-  info[LINE] = String(info[LINE]).replace(EMAIL, '[email]');
-  return info;
-});
+// Sees every string before it is serialised: the message, metadata at any depth and error stacks. Masking the
+// finished JSON instead would cut escapes such as \n in half.
+const maskEmails = (_key: string, value: unknown) =>
+  typeof value === 'string' ? value.replace(EMAIL, '[email]') : value;
 
 export const logger = winston.createLogger({
   level: 'info',
   silent: config.isTest,
-  format: winston.format.combine(winston.format.timestamp(), winston.format.json(), maskEmails()),
+  format: winston.format.combine(
+    winston.format.timestamp(),
+    winston.format.json({ replacer: maskEmails }),
+  ),
   transports: [new winston.transports.Console()],
 });

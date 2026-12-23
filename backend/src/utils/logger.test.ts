@@ -12,6 +12,13 @@ describe('logger', () => {
     ['nested metadata', 'request', { body: { people: ['Ann@Example.COM'] } }],
     ['a URL path', 'request', { path: '/api/public/registrations/ann%40example.com/cancel' }],
     ['a database error', "Duplicate entry 'e1-ann@example.com' for key 'uniq_event_email'", {}],
+    ['a message, right after a line break', 'request failed for\nann@example.com', {}],
+    [
+      'nested metadata, right after a tab',
+      'request',
+      { body: { notes: ['to:\n\tann@example.com'] } },
+    ],
+    ['an error stack', 'failed', { stack: 'Error: no user\nann@example.com\n    at x (y.ts:1:2)' }],
   ])('masks an email address carried by %s', (_carrier, message, meta) => {
     const line = written(message, meta);
     expect(line).toContain('[email]');
