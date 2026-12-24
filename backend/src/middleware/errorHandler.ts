@@ -7,7 +7,7 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     res.status(err.status).json({ message: err.message, errors: err.errors });
     return;
   }
-  // see docs/adr/0013: same 500, plus a code naming the cause. onemap.ts already logged the details.
+  // Still a 500, plus a code so the UI can name the cause. onemap.ts already logged the details.
   if (err instanceof AddressLookupError) {
     logger.error('Address lookup failed');
     res.status(500).json({ message: err.message, code: err.code });

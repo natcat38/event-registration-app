@@ -9,7 +9,7 @@ import { registerSchema } from '../validation/schemas';
 // Express 5 forwards a rejected async handler to the error middleware, so no try/catch here.
 const router = Router();
 
-// see docs/adr/0009: 10000/min/IP, off by default so no automated run ever sees a 429.
+// Per IP. Off unless RATE_LIMIT_ENABLED=true, because the API contract has no 429 for a script to expect.
 const registerLimiter = rateLimit({
   windowMs: 60_000,
   limit: 10_000,

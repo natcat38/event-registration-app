@@ -137,7 +137,7 @@ describe('listHandlers', () => {
 });
 
 describe('listOpenEvents', () => {
-  it('returns exactly the five public fields with formatted dates', async () => {
+  it('returns exactly the five public fields with formatted dates, soonest event first', async () => {
     const row = {
       uuid: 'e1',
       name: 'Career Fair',
@@ -149,6 +149,9 @@ describe('listOpenEvents', () => {
 
     const result = await listOpenEvents(new Date('2026-04-01T00:00:00.000Z'));
 
+    expect(mockEvent.findAll).toHaveBeenCalledWith(
+      expect.objectContaining({ order: [['dateTime', 'ASC']] }),
+    );
     expect(result).toEqual([
       {
         uuid: 'e1',

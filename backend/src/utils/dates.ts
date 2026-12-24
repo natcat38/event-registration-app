@@ -1,6 +1,6 @@
 import { Op, col, where } from 'sequelize';
 
-// see docs/adr/0003: the only place a user string becomes a Date.
+// The only place a user string becomes a Date: a plain Date would read "2026-04-20" as midnight UTC.
 const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
 const ISO_DATETIME =
   /^(\d{4})-(\d{2})-(\d{2})[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/i;
@@ -43,6 +43,11 @@ export function parseDeadline(s: unknown): Date | null {
 /** The Singapore calendar date of an instant, `YYYY-MM-DD`. */
 export function sgtDate(d: Date): string {
   return new Date(d.getTime() + SGT_MS).toISOString().slice(0, 10);
+}
+
+/** Compares Singapore dates, not instants: a deadline on the day of the event is fine, whatever the start time. */
+export function isAfterEventDate(deadline: Date, dateTime: Date): boolean {
+  return sgtDate(deadline) > sgtDate(dateTime);
 }
 
 export interface OpenEventLike {

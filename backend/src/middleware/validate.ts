@@ -1,7 +1,7 @@
 import type { ZodType } from 'zod';
 import { AppError } from '../utils/errors';
 
-/** Parses `data` with `schema`; on failure throws a 421 with `{ field: [messages] }`. see docs/adr/0002 */
+/** Parses `data` with `schema`; on failure throws a 421 with `{ field: [messages] }`. */
 export function validate<T>(schema: ZodType<T>, data: unknown): T {
   const result = schema.safeParse(data);
   if (result.success) return result.data;

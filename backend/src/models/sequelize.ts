@@ -2,7 +2,7 @@ import { DatabaseError, Sequelize } from 'sequelize';
 import { config } from '../config';
 import { logger } from '../utils/logger';
 
-// see docs/adr/0003: everything is stored in UTC.
+// Everything is stored in UTC, whatever timezone the server runs in.
 export const sequelize = new Sequelize(config.db.name, config.db.user, config.db.password, {
   host: config.db.host,
   port: config.db.port,
@@ -12,7 +12,7 @@ export const sequelize = new Sequelize(config.db.name, config.db.user, config.db
   dialectOptions: { allowPublicKeyRetrieval: config.db.allowPublicKeyRetrieval },
 });
 
-// see docs/adr/0004: one retry when InnoDB picks this transaction as the deadlock victim.
+// InnoDB may pick this transaction as a deadlock victim and roll it all back, so running it once more is safe.
 export async function withDeadlockRetry<T>(fn: () => Promise<T>): Promise<T> {
   try {
     return await fn();

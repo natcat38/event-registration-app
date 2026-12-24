@@ -49,6 +49,9 @@ describe('createEventSchema', () => {
       errorsOf(() => validate(createEventSchema, { ...valid, deadline: '2026-04-26' })),
     ).toHaveProperty('deadline');
     expect(() => validate(createEventSchema, { ...valid, deadline: '2026-04-25' })).not.toThrow();
+    // Half past midnight in Singapore is still the day before in UTC.
+    const night = { ...valid, dateTime: '2026-04-26T00:30:00+08:00', deadline: '2026-04-26' };
+    expect(() => validate(createEventSchema, night)).not.toThrow();
   });
   it('rejects capacity outside 1..99999, non-integers and strings', () => {
     for (const capacity of [0, 100000, 1.5, '10']) {
@@ -68,6 +71,12 @@ describe('createEventSchema', () => {
     expect(() =>
       validate(createEventSchema, { ...valid, dateTime: '2020-01-01', deadline: '2019-12-31' }),
     ).not.toThrow();
+  });
+  it('caps the name at 255 characters', () => {
+    expect(() => validate(createEventSchema, { ...valid, name: 'n'.repeat(255) })).not.toThrow();
+    expect(
+      errorsOf(() => validate(createEventSchema, { ...valid, name: 'n'.repeat(256) })),
+    ).toHaveProperty('name');
   });
   it('rejects a malformed uuid shape', () => {
     expect(
@@ -91,6 +100,18 @@ describe('registerSchema', () => {
   });
 });
 
+describe('registerSchema length', () => {
+  it('accepts an email address of 254 characters and rejects 255', () => {
+    const email = (last: number) =>
+      `${'a'.repeat(64)}@${'b'.repeat(63)}.${'c'.repeat(63)}.${'d'.repeat(last)}.com`;
+    const parse = (emailAddress: string) =>
+      validate(registerSchema, { eventUuid: HANDLER, emailAddress });
+    expect(email(57)).toHaveLength(254);
+    expect(() => parse(email(57))).not.toThrow();
+    expect(errorsOf(() => parse(email(58)))).toHaveProperty('emailAddress');
+  });
+});
+
 describe('adminEventsQuerySchema', () => {
   it('defaults page to 1 and treats open loosely', () => {
     expect(validate(adminEventsQuerySchema, {})).toEqual({
@@ -107,7 +128,8 @@ describe('adminEventsQuerySchema', () => {
   it('bounds page and rejects garbage', () => {
     expect(validate(adminEventsQuerySchema, { page: '3' }).page).toBe(3);
     expect(validate(adminEventsQuerySchema, { page: '' }).page).toBe(1);
-    for (const page of ['0', '-1', '1.5', 'abc', '1e3', '0x10', '99999999999999999999']) {
+    expect(validate(adminEventsQuerySchema, { page: '1000000' }).page).toBe(1_000_000);
+    for (const page of ['0', '-1', '1.5', 'abc', '1e3', '0x10', '1000001']) {
       expect(errorsOf(() => validate(adminEventsQuerySchema, { page }))).toHaveProperty('page');
     }
   });

@@ -1,6 +1,6 @@
 'use strict';
 
-// Fixed uuids so the README can list working handler ids. see docs/adr/0007
+// Fixed uuids so the README can list working handler ids.
 const HANDLERS = [
   { uuid: 'd39cf190-3b3b-42e1-ba29-aa1675f25a06', name: 'Alice Tan' },
   { uuid: 'c7260cb9-2e26-49f7-8c54-e62f889930d8', name: 'Bala Krishnan' },

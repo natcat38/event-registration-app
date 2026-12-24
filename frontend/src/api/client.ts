@@ -5,13 +5,13 @@ export const api = axios.create({
   timeout: 15000,
 });
 
-/** Matches every backend error body: `{ message, errors? }` (see ADR 0002). */
+/** The backend's error body. `errors` is keyed by field, so a form can show each message under its input. */
 export interface ApiError {
   message: string;
   errors?: Record<string, string[]>;
   /** HTTP status when the server answered; absent for timeouts and unreachable servers. */
   status?: number;
-  /** Machine-readable cause on some 500s, e.g. 'address_lookup_failed'. see docs/adr/0013 */
+  /** Machine-readable cause on some 500s, e.g. 'address_lookup_failed'. */
   code?: string;
 }
 
@@ -29,7 +29,7 @@ export function toApiError(err: unknown): ApiError {
     const status = err.response.status;
     const data = err.response.data as
       { message?: string; errors?: Record<string, string[]>; code?: unknown } | undefined;
-    // The backend's 500 message is not written for people; keep only its machine-readable code. see docs/adr/0013
+    // The backend's 500 message is not written for people; keep only its machine-readable code.
     if (status >= 500) {
       const code = typeof data?.code === 'string' ? data.code : undefined;
       return code
@@ -110,7 +110,7 @@ export async function listAdminEvents(params: ListAdminEventsParams): Promise<Ad
 }
 
 export interface CreateEventResult {
-  /** The address OneMap resolved from the postal code. see docs/adr/0011 */
+  /** The address OneMap resolved from the postal code. */
   address: string;
 }
 

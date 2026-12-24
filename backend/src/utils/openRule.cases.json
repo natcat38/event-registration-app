@@ -1,0 +1,26 @@
+[
+  {
+    "name": "open with a seat left before the deadline",
+    "now": "2026-04-19T00:00:00.000Z",
+    "event": { "deadline": "2026-04-20", "capacity": 10, "registrationCount": 9 },
+    "open": true
+  },
+  {
+    "name": "open through the last millisecond of the deadline day in Singapore",
+    "now": "2026-04-20T15:59:59.999Z",
+    "event": { "deadline": "2026-04-20", "capacity": 10, "registrationCount": 9 },
+    "open": true
+  },
+  {
+    "name": "closed once the next day starts in Singapore, though it is still the deadline day in UTC",
+    "now": "2026-04-20T16:00:00.000Z",
+    "event": { "deadline": "2026-04-20", "capacity": 10, "registrationCount": 9 },
+    "open": false
+  },
+  {
+    "name": "closed when the last seat goes, even before the deadline",
+    "now": "2026-04-19T00:00:00.000Z",
+    "event": { "deadline": "2026-04-20", "capacity": 10, "registrationCount": 10 },
+    "open": false
+  }
+]

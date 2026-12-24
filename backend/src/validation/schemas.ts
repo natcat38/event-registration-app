@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { parseDeadline, parseInstant, sgtDate } from '../utils/dates';
+import { isAfterEventDate, parseDeadline, parseInstant } from '../utils/dates';
 
-// see docs/adr/0006 for every rule here that goes beyond the requirements.
+// Rules stricter than the requirements are listed in the README, under "Assumptions and rules beyond the requirements".
 const uuid = z.string().uuid().toLowerCase();
 
 export const uuidParamSchema = z.object({ uuid });
@@ -12,7 +12,7 @@ export const registerSchema = z.object({
 });
 export type RegisterInput = z.infer<typeof registerSchema>;
 
-const MAX_YEARS_AHEAD = 100;
+const MAX_YEARS_AHEAD = 100; // also bounds the trend, which has a row for every day up to the deadline
 
 export const createEventSchema = z
   .object({
@@ -20,7 +20,7 @@ export const createEventSchema = z
     dateTime: z.string(),
     postalCode: z.string().regex(/^\d{6}$/, 'Must be a 6-digit postal code'),
     deadline: z.string(),
-    capacity: z.number().int().min(1).max(99999),
+    capacity: z.number().int().min(1).max(99999), // a registration number has five digits
     handlerUuid: uuid,
   })
   .transform((raw, ctx) => {
@@ -49,7 +49,7 @@ export const createEventSchema = z
         path: ['deadline'],
         message: 'Date is too far in the future.',
       });
-    if (sgtDate(deadline) > sgtDate(dateTime)) {
+    if (isAfterEventDate(deadline, dateTime)) {
       ctx.addIssue({
         code: 'custom',
         path: ['deadline'],
@@ -61,7 +61,7 @@ export const createEventSchema = z
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 
 export const adminEventsQuerySchema = z.object({
-  // An empty value means absent, like the other query params. see docs/adr/0006
+  // An empty value means absent, like the other query params.
   page: z.preprocess(
     (v) => (v === '' ? undefined : v),
     z

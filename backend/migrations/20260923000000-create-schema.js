@@ -1,6 +1,6 @@
 'use strict';
 
-// see docs/adr/0007: uuids are fixed-width ascii_bin; searched or unique text columns pin their collation.
+// Collations are pinned, not left to the server's default: uuids match exactly, text ignores case and accents.
 const UUID = 'CHAR(36) CHARACTER SET ascii COLLATE ascii_bin';
 const TEXT = (n) => `VARCHAR(${n}) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`;
 

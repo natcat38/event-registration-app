@@ -33,11 +33,15 @@ beforeEach(() => {
 });
 
 describe('listAdminEvents', () => {
-  it('turns page 3 into offset 20 with the fixed page size', async () => {
+  it('turns page 3 into offset 20 with the fixed page size, newest first', async () => {
     await listAdminEvents(baseQuery({ page: 3 }), NOW);
 
+    const order = [
+      ['createdAt', 'DESC'],
+      ['uuid', 'ASC'],
+    ];
     expect(mockEvent.findAndCountAll).toHaveBeenCalledWith(
-      expect.objectContaining({ limit: 10, offset: 20 }),
+      expect.objectContaining({ limit: 10, offset: 20, order }),
     );
   });
 

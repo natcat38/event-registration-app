@@ -18,19 +18,20 @@ async function search(postalCode: string, token: string): Promise<AxiosResponse>
       params: { searchVal: postalCode, returnGeom: 'N', getAddrDetails: 'Y', pageNum: 1 },
       headers: { Authorization: `Bearer ${token}` },
       timeout: REQUEST_TIMEOUT_MS,
-      validateStatus: () => true, // a 429 is an HTML page; status is checked below. see docs/adr/0005
+      validateStatus: () => true, // a 429 is an HTML page; status is checked below
     });
   } catch (err) {
     throw upstreamFailure('OneMap search request failed', err);
   }
 }
 
-/** OneMap postal lookup; null unless a result's `POSTAL` matches exactly (search is prefix-based). see docs/adr/0005 */
+/** OneMap postal lookup; null unless a result's `POSTAL` matches exactly (search is prefix-based). */
 export async function lookupAddress(postalCode: string): Promise<string | null> {
+  // Never search without a token: OneMap then answers 200 with no results, just like an unknown postal code.
   const token = await getToken();
   let res = await withOneRetry(() => search(postalCode, token));
 
-  // see docs/adr/0005: a rejected token is dropped and the lookup retried once.
+  // A rejected token is dropped and the lookup retried once.
   if (res.status === 401 || res.status === 403) {
     resetTokenCache();
     const freshToken = await getToken();

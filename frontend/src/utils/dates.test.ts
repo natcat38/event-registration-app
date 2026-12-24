@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+// The backend's own cases for the same rule, so the badge cannot drift from what the API enforces.
+import openRuleCases from '../../../backend/src/utils/openRule.cases.json';
 import { formatDate, formatInstantDate, isOpen } from './dates';
 
 describe('isOpen', () => {
@@ -30,6 +32,12 @@ describe('isOpen', () => {
 
   it('is closed once capacity is reached, even before the deadline', () => {
     expect(isOpen({ deadline: '2026-04-25', capacity: 5, registrationCount: 5 })).toBe(false);
+  });
+});
+
+describe('isOpen agrees with the backend', () => {
+  it.each(openRuleCases)('$name', ({ now, event, open }) => {
+    expect(isOpen(event, new Date(now))).toBe(open);
   });
 });
 

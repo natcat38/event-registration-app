@@ -1,4 +1,5 @@
-import { buildTrend } from './trend';
+import { Event, sequelize } from '../models';
+import { buildTrend, getEventTrend } from './trend';
 
 describe('buildTrend', () => {
   it('fills every date in range and zero-fills gaps', () => {
@@ -33,5 +34,26 @@ describe('buildTrend', () => {
     const out = buildTrend('2026-04-15', '2026-04-20', { '2026-04-18': 2 });
     expect(out.map((r) => r.registrationCount)).toEqual([0, 0, 0, 2, 2, 2]);
     expect(out.map((r) => r.newRegistrationCount)).toEqual([0, 0, 0, 2, 0, 0]);
+  });
+});
+
+describe('getEventTrend', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('starts on the Singapore date of an event created late in the UTC evening', async () => {
+    jest.spyOn(Event, 'findByPk').mockResolvedValue({
+      createdAt: new Date('2026-04-17T16:30:00.000Z'),
+      deadline: new Date('2026-04-18T15:59:59.999Z'),
+    } as never);
+    jest.spyOn(sequelize, 'query').mockResolvedValue([{ date: '2026-04-18', count: 1 }] as never);
+
+    await expect(getEventTrend('e1')).resolves.toEqual([
+      { date: '2026-04-18', registrationCount: 1, newRegistrationCount: 1 },
+    ]);
+  });
+
+  it('rejects an unknown event with 400', async () => {
+    jest.spyOn(Event, 'findByPk').mockResolvedValue(null);
+    await expect(getEventTrend('e1')).rejects.toMatchObject({ status: 400 });
   });
 });

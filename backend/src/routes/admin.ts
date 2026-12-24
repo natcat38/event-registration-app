@@ -14,7 +14,7 @@ router.get('/events', async (req, res) => {
 });
 
 router.post('/events', async (req, res) => {
-  // The requirements define no response body; the address is an addition. see docs/adr/0011
+  // The requirements define no response body; the address is added so staff can spot a wrong postal code.
   res.status(200).json(await createEvent(validate(createEventSchema, req.body)));
 });
 
@@ -24,7 +24,7 @@ router.post('/events/:uuid/trend', async (req, res) => {
   res.status(200).json(await getEventTrend(uuid));
 });
 
-// Not in the required endpoint list; needed for the admin form's handler dropdown. see docs/adr/0008
+// Not in the required endpoint list; needed for the admin form's handler dropdown.
 router.get('/handlers', async (_req, res) => {
   res.status(200).json(await listHandlers());
 });

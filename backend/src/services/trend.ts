@@ -38,7 +38,7 @@ interface TrendRow {
   count: number | string;
 }
 
-/** Trend from the event's creation date to its deadline, both as Singapore dates. see docs/adr/0003 */
+/** Trend from the event's creation date to its deadline, both as Singapore dates. */
 export async function getEventTrend(eventUuid: string): Promise<TrendPoint[]> {
   const event = await Event.findByPk(eventUuid, { attributes: ['uuid', 'createdAt', 'deadline'] });
   if (!event) throw new AppError(400, 'Event not found.');

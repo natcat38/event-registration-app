@@ -4,7 +4,7 @@ import { sequelize } from './models';
 import { logger } from './utils/logger';
 
 async function main() {
-  // see docs/adr/0005: creates cannot work without OneMap credentials, so refuse to start.
+  // Without OneMap credentials every create would answer 500, so refuse to start.
   if (!config.oneMap.email || !config.oneMap.password) {
     logger.error('ONEMAP_EMAIL and ONEMAP_PASSWORD must be set in .env (see README, step 1)');
     process.exit(1);
