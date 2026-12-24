@@ -53,7 +53,7 @@ npm install
 npm run dev
 ```
 
-Listens on port 8001 (use `localhost`, not `127.0.0.1`). Open http://localhost:8001 for the public page and http://localhost:8001/admin for the admin page. The UI calls the API at http://localhost:8000; set `VITE_API_URL` in `frontend/.env` to point elsewhere. When the frontend is hosted, build it with `VITE_SITE_URL` set to its public address (for example `https://events.example.com`) so the link-preview image URL is absolute (ADR 0013).
+Listens on port 8001 (use `localhost`, not `127.0.0.1`). Open http://localhost:8001 for the public page and http://localhost:8001/admin for the admin page. The UI calls the API at http://localhost:8000; set `VITE_API_URL` in `frontend/.env` to point elsewhere. When the frontend is hosted, build it with `VITE_SITE_URL` set to its public address (for example `https://events.example.com`) so the link-preview image URL is absolute.
 
 Add your first event from the admin page; the tables start empty.
 
@@ -86,32 +86,33 @@ The frontend uses vitest rather than jest because the requirements name jest for
 | Status | Meaning |
 |---|---|
 | 200 | Success. |
-| 421 | The request fails validation before anything is looked up: shape, format, ranges, a deadline after the event date (ADR 0002). |
-| 400 | The request is valid but fails against stored or external data: unknown ids, duplicate name, postal code not found, handler busy, event closed or full, email already registered (ADR 0002). |
-| 500 | Anything unexpected, including any OneMap failure. A OneMap failure adds `code: "address_lookup_failed"` to the body (ADR 0013). |
+| 421 | The request fails validation before anything is looked up: shape, format, ranges, a deadline after the event date. |
+| 400 | The request is valid but fails against stored or external data: unknown ids, duplicate name, postal code not found, handler busy, event closed or full, email already registered. |
+| 500 | Anything unexpected, including any OneMap failure. A OneMap failure adds `code: "address_lookup_failed"` to the body. |
 
 Outside this table: 404 for an unknown route, 503 from `/health`, and 429 only when the rate limiter is enabled.
 
-Every error body is `{ message: string, errors?: Record<string, string[]>, code?: string }`; `code` appears only on a OneMap failure (ADR 0013). See `docs/ARCHITECTURE.md` and `docs/adr/` for field-level rules.
+Every error body is `{ message: string, errors?: Record<string, string[]>, code?: string }`; `code` appears only on a OneMap failure.
 
 ## Assumptions and rules beyond the requirements
 
-- One email address may register once per event; anyone scripting repeated registrations must use a distinct address each time (ADR 0006).
-- The registration deadline is a Singapore calendar date: send `YYYY-MM-DD` or an ISO date-time, and only the Singapore date is kept (ADR 0003). It may not fall after the event date (ADR 0006).
-- Capacity must be a whole number from 1 to 99999 (ADR 0006).
-- The event date and the deadline may be at most 100 years ahead (ADR 0006).
-- A uuid must be RFC-shaped: a malformed id is 421, a well-formed but unknown id is 400 (ADR 0006).
-- `deadline` is echoed as a Singapore calendar date; every other timestamp is echoed as ISO UTC (ADR 0003).
-- The `open` query parameter accepts `true` or `1`; any other value, or none, means no filter (ADR 0006).
-- The admin events list returns 10 events per page (see `docs/ARCHITECTURE.md`). `page` defaults to 1 and must be a whole number up to 1000000; `search` and `name` are trimmed and at most 255 characters; anything else is 421.
-- Event names are unique ignoring case and accents (MySQL collation, ADR 0007). `emailAddress` is trimmed and lower-cased before the once-per-event check.
+- One email address may register once per event; anyone scripting repeated registrations must use a distinct address each time.
+- The registration deadline is a Singapore calendar date: send `YYYY-MM-DD` or an ISO date-time, and only the Singapore date is kept. It may not fall after the event date.
+- Capacity must be a whole number from 1 to 99999.
+- The event date and the deadline may be at most 100 years ahead.
+- A uuid must be RFC-shaped: a malformed id is 421, a well-formed but unknown id is 400.
+- `deadline` is echoed as a Singapore calendar date; every other timestamp is echoed as ISO UTC.
+- The `open` query parameter accepts `true` or `1`; any other value, or none, means no filter.
+- The admin events list returns 10 events per page. `page` defaults to 1 and must be a whole number up to 1000000; `search` and `name` are trimmed and at most 255 characters; anything else is 421.
+- Event names are unique ignoring case and accents (MySQL collation). `emailAddress` is trimmed and lower-cased before the once-per-event check.
 - Trend rows are Singapore calendar dates from the creation date to the deadline; if the deadline is before the creation date, the trend has one row, for the creation date.
-- `POST /api/admin/events` returns `{ address }`, the address OneMap resolved from the postal code, on success (ADR 0011).
-- `GET /api/admin/handlers` is an extra endpoint, added only so the Add Event form has a handler list to show (ADR 0008).
-- `/health` is an operations endpoint, not part of the product API (ADR 0010).
-- The per-IP rate limiter on `POST /api/public/register` is off unless `RATE_LIMIT_ENABLED=true` is set in `.env`; when on, it allows 10000 requests per minute per IP and returns 429 past that (ADR 0009).
-- Past event dates are accepted on creation, so a closed event can be created directly (ADR 0006).
-- `trust proxy` is not set because the local setup has no reverse proxy; behind one, set it so the rate limiter keys on the client address (ADR 0009).
+- `POST /api/admin/events` returns `{ address }`, the address OneMap resolved from the postal code, on success.
+- `GET /api/admin/handlers` is an extra endpoint, added only so the Add Event form has a handler list to show.
+- The admin page and its API have no login on purpose: the requirements state that none is needed. Add one before putting the app online.
+- `/health` is an operations endpoint, not part of the product API.
+- The per-IP rate limiter on `POST /api/public/register` is off unless `RATE_LIMIT_ENABLED=true` is set in `.env`; when on, it allows 10000 requests per minute per IP and returns 429 past that.
+- Past event dates are accepted on creation, so a closed event can be created directly.
+- `trust proxy` is not set because the local setup has no reverse proxy; behind one, set it so the rate limiter keys on the client address.
 - `npm audit` in `backend/` reports moderate advisories from two transitive packages. `uuid`, under Sequelize, is the only one in the production dependencies; there is no upgrade path without changing ORM and the affected function is never called here. `glob` sits under development tools only (Jest and sequelize-cli).
 
 ## Screenshots
@@ -141,7 +142,6 @@ frontend/src/
   components/         dialogs, form, validation helper, table, status badge
   utils/              the frontend copy of the "is open" rule, document title hook
 frontend/scripts/     og-image.html, the source of public/og-image.png (the share preview card)
-docs/adr/             one decision record per non-obvious choice
 ```
 
 ## Licence
