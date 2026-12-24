@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { parseDeadline, parseInstant, sgtDate } from '../utils/dates';
+import { isAfterEventDate, parseDeadline, parseInstant } from '../utils/dates';
 
 // see docs/adr/0006 for every rule here that goes beyond the requirements.
 const uuid = z.string().uuid().toLowerCase();
@@ -49,7 +49,7 @@ export const createEventSchema = z
         path: ['deadline'],
         message: 'Date is too far in the future.',
       });
-    if (sgtDate(deadline) > sgtDate(dateTime)) {
+    if (isAfterEventDate(deadline, dateTime)) {
       ctx.addIssue({
         code: 'custom',
         path: ['deadline'],

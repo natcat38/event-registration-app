@@ -49,6 +49,9 @@ describe('createEventSchema', () => {
       errorsOf(() => validate(createEventSchema, { ...valid, deadline: '2026-04-26' })),
     ).toHaveProperty('deadline');
     expect(() => validate(createEventSchema, { ...valid, deadline: '2026-04-25' })).not.toThrow();
+    // Half past midnight in Singapore is still the day before in UTC.
+    const night = { ...valid, dateTime: '2026-04-26T00:30:00+08:00', deadline: '2026-04-26' };
+    expect(() => validate(createEventSchema, night)).not.toThrow();
   });
   it('rejects capacity outside 1..99999, non-integers and strings', () => {
     for (const capacity of [0, 100000, 1.5, '10']) {

@@ -45,6 +45,11 @@ export function sgtDate(d: Date): string {
   return new Date(d.getTime() + SGT_MS).toISOString().slice(0, 10);
 }
 
+/** Compares Singapore dates, not instants: a deadline on the day of the event is fine, whatever the start time. */
+export function isAfterEventDate(deadline: Date, dateTime: Date): boolean {
+  return sgtDate(deadline) > sgtDate(dateTime);
+}
+
 export interface OpenEventLike {
   deadline: Date;
   registrationCount: number;

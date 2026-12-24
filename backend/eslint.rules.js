@@ -44,6 +44,11 @@ const sourceOutsideDates = [
     message:
       'Parse dates with parseInstant or parseDeadline from src/utils/dates: a plain Date reads "2026-04-20" as UTC midnight.',
   },
+  {
+    selector: 'BinaryExpression[left.callee.name="sgtDate"][right.callee.name="sgtDate"]',
+    message:
+      'A rule that compares two dates has one definition, in src/utils/dates: use isAfterEventDate, or add yours next to it.',
+  },
 ];
 
 const routes = [
