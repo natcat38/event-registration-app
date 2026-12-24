@@ -8,7 +8,7 @@ const CLOSED_MESSAGE = {
   full: 'This event is full.',
 };
 
-// see docs/adr/0004: one locked transaction, re-checked under the row lock.
+// One locked transaction, re-checked under the row lock, so two people can never take the same last seat.
 export async function register(eventUuid: string, emailAddress: string): Promise<string> {
   return withDeadlockRetry(() =>
     sequelize.transaction(async (t) => {
@@ -20,7 +20,7 @@ export async function register(eventUuid: string, emailAddress: string): Promise
         });
         if (!event) throw new AppError(400, 'Event not found.');
 
-        // see docs/adr/0003: now is captured after the locked read, never at request arrival.
+        // The clock is read after the lock, never at request arrival: a request that waited is judged when it runs.
         const state = openState(event, new Date());
         if (state !== 'open') throw new AppError(400, CLOSED_MESSAGE[state]);
 

@@ -90,7 +90,7 @@ export function useAddEventForm(onClose: () => void, onCreated: (created: Create
       const name = form.name.trim();
       const { address } = await createEvent({
         name,
-        // datetime-local has no offset; Singapore is sent explicitly. see docs/adr/0003
+        // datetime-local has no offset, so Singapore's is sent explicitly.
         dateTime: `${form.dateTime}:00+08:00`,
         postalCode: form.postalCode,
         deadline: form.deadline,

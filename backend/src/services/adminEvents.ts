@@ -4,7 +4,7 @@ import { openWhere } from '../utils/dates';
 import type { AdminEventsQuery } from '../validation/schemas';
 import { toPublicEventDto, type PublicEventDto } from './events';
 
-export const PAGE_SIZE = 10; // mirrored in frontend/src/pages/useAdminEvents.ts, see docs/adr/0001
+export const PAGE_SIZE = 10; // copied in frontend/src/pages/useAdminEvents.ts; frontendContract.test.ts compares them
 
 export interface AdminEventDto extends PublicEventDto {
   createdAt: string;

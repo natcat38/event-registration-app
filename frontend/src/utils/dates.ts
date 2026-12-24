@@ -1,4 +1,4 @@
-// Mirror of the backend open rule; a date-only deadline ends at 23:59:59.999 Singapore time. see docs/adr/0003
+// Mirror of the backend open rule, tested with the same cases; a deadline lasts until 23:59:59.999 Singapore time.
 const SGT_OFFSET_MS = 8 * 60 * 60 * 1000;
 
 /** End of a `YYYY-MM-DD` SGT calendar date (23:59:59.999 SGT) as a UTC instant. */
@@ -14,7 +14,7 @@ export interface OpenCheckEvent {
   registrationCount: number;
 }
 
-/** Same rule as the backend's `openState` (docs/adr/0003): not past deadline AND under capacity. */
+/** Same rule as the backend's `openState`: not past deadline AND under capacity. */
 export function isOpen(event: OpenCheckEvent, now: Date = new Date()): boolean {
   const withinDeadline = now <= endOfDaySgt(event.deadline);
   const hasCapacity = event.registrationCount < event.capacity;

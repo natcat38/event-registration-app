@@ -12,7 +12,7 @@ import publicRouter from './routes/public';
 export function createApp(): Express {
   const app = express();
 
-  // see docs/adr/0009
+  // The UI runs on another origin: these two lines let its browser code read responses, and no other site's.
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   app.use(cors({ origin: config.corsOrigin }));
   app.use(requestLog); // before the body parser so a malformed body is still logged
@@ -20,7 +20,7 @@ export function createApp(): Express {
 
   app.use('/api/public', publicRouter);
 
-  // see docs/adr/0010: an operations endpoint, outside the product contract.
+  // For operators, not part of the product API. It asks the database: an "ok" without that check would mislead.
   app.get('/health', async (_req, res) => {
     try {
       await sequelize.query('SELECT 1');

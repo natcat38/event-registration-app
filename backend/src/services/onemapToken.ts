@@ -7,7 +7,7 @@ const TOKEN_URL = 'https://www.onemap.gov.sg/api/auth/post/getToken';
 export const REQUEST_TIMEOUT_MS = 3000;
 export const RETRY_DELAY_MS = 300;
 
-/** Runs `attempt` again once, after a short pause, on a thrown error or a 5xx/429 response. see docs/adr/0005 */
+/** Runs `attempt` again once, after a short pause, on a thrown error or a 5xx/429 response. */
 export async function withOneRetry<T extends { status: number }>(
   attempt: () => Promise<T>,
 ): Promise<T> {
@@ -24,7 +24,7 @@ export async function withOneRetry<T extends { status: number }>(
   return attempt();
 }
 const EXPIRY_BUFFER_SECONDS = 5 * 60;
-// see docs/adr/0005: a missing or non-numeric expiry must not disable the cache forever.
+// A missing or non-numeric expiry must not disable the cache forever.
 const FALLBACK_TOKEN_LIFETIME_SECONDS = 15 * 60;
 
 interface TokenState {
@@ -38,7 +38,7 @@ function isTokenValid(state: TokenState | null, nowSeconds: number): state is To
   return state !== null && nowSeconds < state.expiresAtSeconds - EXPIRY_BUFFER_SECONDS;
 }
 
-// see docs/adr/0005: log only message and status, never the password or the bearer token.
+// Logs message and status only: the error also carries the request, with the password or the bearer token in it.
 export function upstreamFailure(message: string, err: unknown): Error {
   const e = err as { response?: { status?: unknown }; message?: unknown } | undefined;
   const status = typeof e?.response?.status === 'number' ? e.response.status : undefined;

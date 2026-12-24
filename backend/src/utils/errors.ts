@@ -1,4 +1,4 @@
-// see docs/adr/0002: 421 = the schema alone rejects it, 400 = it fails against stored or external data.
+// 421 = the schema alone rejects it, 400 = it fails against stored or external data.
 export class AppError extends Error {
   constructor(
     public readonly status: 421 | 400,
@@ -14,10 +14,7 @@ export class AppError extends Error {
   }
 }
 
-/**
- * OneMap could not answer (network, timeout, 5xx, 429, malformed body). Still a 500, since the API contract allows
- * only four codes, but the body carries `code` so the UI can name the cause. see docs/adr/0013
- */
+/** OneMap could not answer. Still a 500, because the API contract has no 502; `code` lets the UI name the cause. */
 export class AddressLookupError extends Error {
   readonly code = 'address_lookup_failed';
 

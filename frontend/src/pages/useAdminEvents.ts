@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { listAdminEvents, toApiError, type AdminEvent } from '../api/client';
 
-export const PAGE_SIZE = 10; // mirrors backend/src/services/adminEvents.ts, see docs/adr/0001
+export const PAGE_SIZE = 10; // mirrors backend/src/services/adminEvents.ts; a backend test compares the two
 const SEARCH_DEBOUNCE_MS = 300;
 
 function parsePage(raw: string | null): number {
